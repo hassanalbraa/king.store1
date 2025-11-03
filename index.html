@@ -34,19 +34,16 @@ label {font-size:1rem;}
     <h1>KING STORE</h1>
     <h3>اشحن - العب - استمتع</h3>
     <div class="grid">
-  <div class="card" onclick="selectGame('PUBG', this)">PUBG</div>
-  <div class="card" onclick="selectGame('Free Fire', this)">Free Fire</div>
-</div>
-
-<div class="card" onclick="selectGame('عروض التجار  /  اكواد جارينا', this)" style="margin-top:12px;">
-  عروض التجار  /  اكواد جارينا
-</div>
-<div class="card" 
-     onclick="selectGame('عروض التيك توك', this)" 
-     style="position:relative; top:15px; left:10px;">
-  عروض التيك توك
-</div>
+      <div class="card" onclick="selectGame('PUBG', this)">PUBG</div>
+      <div class="card" onclick="selectGame('Free Fire', this)">Free Fire</div>
     </div>
+    <div class="card" onclick="selectGame('عروض التجار  /  اكواد جارينا', this)" style="margin-top:12px;">
+      عروض التجار  /  اكواد جارينا
+    </div>
+    <div class="card" onclick="selectGame('عروض التيك توك', this)" style="position:relative; top:15px; left:10px;">
+      عروض التيك توك
+    </div>
+
     <div id="offersContainer" style="margin-top:16px; display:none; flex-direction:column; gap:12px;">
       <h3>اختر عرض الشحن</h3>
       <div id="offersList"></div>
@@ -104,7 +101,6 @@ let paymentTexts = {
   "ماي كاشي": {account: "رقم الحساب : 401561057<br>الاسم : احمد عزالدين"},
 };
 
-// بيانات العروض
 let offersData = {
   "PUBG": [
     {amount:60, priceEGP:55, priceSDG:3500, currency:'شدة'},
@@ -119,33 +115,31 @@ let offersData = {
     {amount:2200, priceEGP:1100, priceSDG:70000, currency:'💎'},
     {amount:'عضوية أسبوعية', priceEGP:130, priceSDG:8000, currency:'💎'},
     {amount:'عضوية شهرية', priceEGP:630, priceSDG:38500, currency:'💎'},
-      {amount:'باقة تصريح مستوى 6 (120💎) ', priceSDG: 2000, currency:''},
-      {amount:'باقة تصريح مستوى 10 (200💎) ', priceSDG:3200, currency:''}, 
-      {amount:'باقة تصريح مستوى 15 (200💎) ', priceSDG:3200, currency:''}, 
-      {amount:'باقة تصريح مستوى 20 (200💎) ', priceSDG:3200, currency:''}, 
-      {amount:'باقة تصريح مستوى 25 (200💎) ', priceSDG:3200, currency:''}, 
-      {amount:'باقة تصريح مستوى 30 (200💎) ', priceSDG:3200, currency:''}, 
-      {amount:'باقة تصريح مستوى 35 (350💎) ', priceSDG:4500, currency:''}
+    {amount:'باقة تصريح مستوى 6 (120💎) ', priceSDG: 2000, currency:''},
+    {amount:'باقة تصريح مستوى 10 (200💎) ', priceSDG:3200, currency:''}, 
+    {amount:'باقة تصريح مستوى 15 (200💎) ', priceSDG:3200, currency:''}, 
+    {amount:'باقة تصريح مستوى 20 (200💎) ', priceSDG:3200, currency:''}, 
+    {amount:'باقة تصريح مستوى 25 (200💎) ', priceSDG:3200, currency:''}, 
+    {amount:'باقة تصريح مستوى 30 (200💎) ', priceSDG:3200, currency:''}, 
+    {amount:'باقة تصريح مستوى 35 (350💎) ', priceSDG:4500, currency:''}
   ], 
   "عروض التجار  /  اكواد جارينا": [
-  {amount:'10$ جارينا', priceSDG:33700, currency:''},
-  {amount:'20$ جارينا', priceSDG:33600, currency:''}, 
-  {amount:'50$ جارينا', priceSDG:33300, currency:''}
-  
+    {amount:'10$ جارينا', priceSDG:33700, currency:''},
+    {amount:'20$ جارينا', priceSDG:33600, currency:''}, 
+    {amount:'50$ جارينا', priceSDG:33300, currency:''}
   ], 
   'عروض التيك توك' :[
-  {amount:'70', priceSDG:3500, currency:'🪙'}, 
-  {amount:'100', priceSDG:5250, currency:'🪙'},
-  {amount:'140', priceSDG:7000, currency:'🪙'},
-  {amount:'200', priceSDG:10500, currency:'🪙'},
-  {amount:'500', priceSDG:26000, currency:'🪙'},
-  {amount:'700', priceSDG:36000, currency:'🪙'},
+    {amount:'70', priceSDG:3500, currency:'🪙'}, 
+    {amount:'100', priceSDG:5250, currency:'🪙'},
+    {amount:'140', priceSDG:7000, currency:'🪙'},
+    {amount:'200', priceSDG:10500, currency:'🪙'},
+    {amount:'500', priceSDG:26000, currency:'🪙'},
+    {amount:'700', priceSDG:36000, currency:'🪙'},
   ] 
 };
 
-// تحديد العروض التي تظهر بالسعر السوداني فقط
 let sudanOnlyOffers = {
-  "Free Fire": ['باقة تصريح مستوى 20 (200💎) ', 'باقة تصريح مستوى 15 (200💎) ', 'باقة تصريح مستوى 10 (200💎) ', 'باقة تصريح مستوى 6 (120💎) ', 'باقة تصريح مستوى 25 (200💎) ', 'باقة تصريح مستوى 30 (200💎) ', 'باقة تصريح مستوى 35 (350💎) ', '20$ جارينا', '10$ جارينا', '50$ جارينا'], // أكثر من عرض
+  "Free Fire": ['باقة تصريح مستوى 20 (200💎) ', 'باقة تصريح مستوى 15 (200💎) ', 'باقة تصريح مستوى 10 (200💎) ', 'باقة تصريح مستوى 6 (120💎) ', 'باقة تصريح مستوى 25 (200💎) ', 'باقة تصريح مستوى 30 (200💎) ', 'باقة تصريح مستوى 35 (350💎) ', '20$ جارينا', '10$ جارينا', '50$ جارينا'], 
   "PUBG": [], 
   "عروض التجار  /  اكواد جارينا":['10$ جارينا', '20$ جارينا', '50$ جارينا'],
   "عروض التيك توك":['70','100','140','200','500','700'] 
@@ -156,41 +150,56 @@ function showStep(step){
     document.getElementById('step'+i).classList.remove('active');
   }
   document.getElementById('step'+step).classList.add('active');
+
+  // اخفاء الاي دي للفودافون حسب اللعبة
+  if(step===2){
+    const idField = document.getElementById('customerID').parentElement;
+    const vodafoneCard = Array.from(document.querySelectorAll('#step2 .card')).find(c=>c.textContent==='فودافون');
+
+    if(selectedGame === "عروض التيك توك" || selectedGame === "عروض التجار  /  اكواد جارينا"){
+      idField.style.display = "none";
+    } else {
+      idField.style.display = "block";
+    }
+
+    if(selectedGame !== "عروض التيك توك" && sudanOnlyOffers[selectedGame].includes(selectedOffer.amount)){
+      vodafoneCard.style.display = "none";
+      if(selectedPayment === "فودافون") selectedPayment = '';
+    } else {
+      vodafoneCard.style.display = "block";
+    }
+  }
 }
 
 function selectGame(game, element){
   selectedGame = game;
-  // إزالة التحديد من كل البطاقات
   document.querySelectorAll('#step1 .card').forEach(c=>c.classList.remove('selected'));
   element.classList.add('selected');
 
   const container = document.getElementById('offersContainer');
   const list = document.getElementById('offersList');
-  list.innerHTML = ''; // مسح المحتوى القديم
+  list.innerHTML = '';
 
   offersData[game].forEach((offer)=>{
     const div = document.createElement('div');
     div.className='card';
 
-    // لو العرض موجود في sudanOnlyOffers نظهره بالسعر السوداني فقط
     if(sudanOnlyOffers[game] && sudanOnlyOffers[game].includes(offer.amount)){
         div.innerHTML = `${offer.amount} ${offer.currency} — ${offer.priceSDG} ج.س`;
     } else {
-        div.innerHTML = `${offer.amount} ${offer.currency} — ${offer.priceEGP} ج.م / ${offer.priceSDG} ج.س`;
+        div.innerHTML = `${offer.amount} ${offer.currency} — ${offer.priceEGP || ''} ج.م / ${offer.priceSDG} ج.س`;
     }
 
-    // عند الضغط على العرض، تحديده
     div.onclick = ()=>{
         selectedOffer = offer;
         document.querySelectorAll('#offersList .card').forEach(c=>c.classList.remove('selected'));
         div.classList.add('selected');
     };
 
-    // إضافة البطاقة للقائمة
     list.appendChild(div);
   });
 
-  container.style.display='flex'; // عرض الحاوية بعد الإضافة
+  container.style.display='flex';
 }
 
 function selectPayment(payment, element){
@@ -212,7 +221,9 @@ function nextStep(){
   if(currentStep === 2){
     if(!selectedPayment){ alert('الرجاء اختيار طريقة الدفع أولاً'); return; }
     const customerID = document.getElementById('customerID').value.trim();
-    if(!customerID){ alert('الرجاء إدخال الاي دي'); return; }
+    if(!customerID && selectedGame !== "عروض التيك توك" && selectedGame !== "عروض التجار  /  اكواد جارينا"){ 
+      alert('الرجاء إدخال الاي دي'); return; 
+    }
   }
 
   if(currentStep < 3){
@@ -244,12 +255,15 @@ function sendWhatsApp(){
     return;
   }
   const customerID = document.getElementById('customerID').value.trim();
-  if(!customerID){ alert('الرجاء إدخال الاي دي'); return; }
   let amount = selectedOffer.amount;
   let currency = selectedOffer.currency;
   let price = selectedPayment==='فودافون'?selectedOffer.priceEGP:selectedOffer.priceSDG;
-  let message = `اللعبة: ${selectedGame}%0Aالعرض: ${amount} ${currency} — ${price} ${selectedPayment==='فودافون'?'ج.م':'ج.س'}%0Aطريقة الدفع: ${selectedPayment}%0Aالايدي: ${customerID}`;
   
+  let message = `اللعبة: ${selectedGame}%0Aالعرض: ${amount} ${currency} — ${price} ${selectedPayment==='فودافون'?'ج.م':'ج.س'}%0Aطريقة الدفع: ${selectedPayment}`;
+  if(selectedGame !== "عروض التيك توك" && selectedGame !== "عروض التجار  /  اكواد جارينا"){
+    message += `%0Aالايدي: ${customerID}`;
+  }
+
   let phone = '+249994488276';
   let whatsappURL = `https://wa.me/${phone}?text=${message}`;
   window.open(whatsappURL,'_blank');
@@ -257,11 +271,3 @@ function sendWhatsApp(){
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
